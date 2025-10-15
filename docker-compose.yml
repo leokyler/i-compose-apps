@@ -1,0 +1,27 @@
+services:
+  # RustFS main service
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: rustfs-server
+    ports:
+      - "127.0.0.1:9000:9000" # S3 API port
+      - "127.0.0.1:9001:9001" # Console port
+    environment:
+      - RUSTFS_CONSOLE_ENABLE=true
+    volumes:
+      - ./data/rustfs:/data
+      # - deploy/logs:/app/logs
+      # - deploy/data/certs/:/opt/tls # TLS configuration, you should create tls directory and put your tls files in it and then specify the path here
+    # networks:
+    #   - rustfs-network
+    # restart: unless-stopped
+    # depends_on:
+    #   - otel-collector
+  neo4j:
+    image: neo4j:2025.09.0-community
+    container_name: neo4j
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - ./data/neo4j:/data
